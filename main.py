@@ -1,6 +1,10 @@
 from fastapi import FastAPI
 import re 
 from pydantic import BaseModel, Field 
+from keras.models import load_model 
+from keras.preprocessing.text import Tokenizer
+import pickle 
+
 
 app = FastAPI()
 
@@ -99,3 +103,12 @@ class PredictionResponse(BaseModel):
 class HealthResponse(BaseModel):
     status : str 
     model_loaded : bool
+
+
+"""Model Loading and Lifespan Management"""
+
+async def lifespan(app : FastAPI) : 
+    print('Loading the model and tokenizer...') 
+    load_model(model_path) 
+    with open(tokenizer_path ,'rb') as file : 
+        tokenizer = pickle.load(file)
