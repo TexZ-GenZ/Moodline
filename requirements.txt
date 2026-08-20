@@ -1,3 +1,5 @@
 fastapi
-re
 pydantic
+keras
+tensorflow
+uvicorn
