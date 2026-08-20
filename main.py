@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 import re 
+from pydantic import BaseModel, Field 
 
 app = FastAPI()
 
@@ -34,4 +35,67 @@ def preprocess_text(text: str) -> str :
     text = re.sub(r"\s+"," ",text).strip()
     return text 
 
-""""""
+"""Request and response Schemas -> Text Input , Prediction Response , Health Response(Server health check)"""
+
+class TextInput(BaseModel):
+    text : str = Field(
+        ...,
+        min_length = 1,
+        max_length = 2000,
+        description = "Input Text to be predicted",
+        json_schema_extra={
+            "example" : "I am happy today"
+        }
+    )
+
+class PredictionResponse(BaseModel):
+    text : str = Field(
+        ...,
+        min_length = 1,
+        max_length = 2000,
+        description = "Input Text to be predicted",
+        json_schema_extra={
+            "example" : "I am happy today"
+        }
+    )
+
+    prediction : str = Field(
+        ...,
+        min_length = 1,
+        max_length = 2000,
+        description = "Predicted Emotion",
+        json_schema_extra={
+            "example" : "joy"
+        }
+    )
+
+    confidence : float = Field(
+        ...,
+        min_length = 1,
+        max_length = 2000,
+        description = "Confidence Score",
+        json_schema_extra={
+            "example" : 0.9
+        }
+    )
+
+    all_probabilities : dict = Field(
+        ...,
+        min_length = 1,
+        max_length = 2000,
+        description = "Confidence Score",
+        json_schema_extra={
+            "example" : {
+                "joy" : 0.9,
+                "sadness" : 0.1,
+                "anger" : 0.1,
+                "fear" : 0.1,
+                "love" : 0.1,
+                "surprise" : 0.1
+            }
+        }
+    )
+
+class HealthResponse(BaseModel):
+    status : str 
+    model_loaded : bool
